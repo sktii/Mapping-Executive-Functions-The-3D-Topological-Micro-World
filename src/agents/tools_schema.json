@@ -1,0 +1,43 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "move_node",
+      "description": "Moves the specified Type 1 control point to a new 3D absolute coordinate. The system has built-in 'Spring Traction Physics'; when you drag a point over a long distance, adjacent control points will automatically and smoothly follow. Please focus on untangling the topological structure of the knots without worrying about line segment breakage or excessive stretching.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "type": "integer",
+            "description": "The ID of the control point to move (must exist in the base_nodes list of the observation data)."
+          },
+          "position": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "The absolute [x, y, z] coordinates of the target position. Example: [5.0, -2.5, 3.0]"
+          }
+        },
+        "required": [
+          "node_id",
+          "position"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_observation",
+      "description": "Retrieves the current 2D topological projection state of the tangle/knot. It returns a list of control points categorized by Loop (nodes_by_loop) and all intersections (crossings). For each intersection, it details the control point segment belonging to the over and under curves, as well as the relative distance ratio (distance_ratio) from the intersection to these two control points. A smaller ratio indicates the intersection is closer to that control point, which is your key basis for deciding where to apply force and which target to drag.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    }
+  }
+]
